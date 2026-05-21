@@ -1,0 +1,128 @@
+[
+  {
+    "doc_id": "log-redis-payment-01",
+    "title": "Payment Service Incident Logs - Redis Failure",
+    "source_type": "log",
+    "service": "payment-service",
+    "severity": "high",
+    "tags": ["redis", "payment", "checkout", "session-store"],
+    "content": "2026-03-07T09:12:31Z ERROR payment-service Failed to fetch checkout session from Redis. dial tcp redis:6379 connect: connection refused. 2026-03-07T09:12:31Z WARNING payment-service request latency above threshold while retrying session lookup. 2026-03-07T09:12:32Z ERROR payment-service circuit breaker opened for session-store dependency."
+  },
+  {
+    "doc_id": "runbook-redis-01",
+    "title": "Runbook - Redis Cache Recovery",
+    "source_type": "runbook",
+    "service": "platform",
+    "severity": "medium",
+    "tags": ["redis", "cache", "recovery"],
+    "content": "If application logs show connection refused errors for Redis, first verify that the Redis pod or container is healthy. Confirm DNS or service-discovery records. Restart the instance if health probes fail. After recovery, flush stale client connection pools in payment-service and checkout-api."
+  },
+  {
+    "doc_id": "incident-report-redis-01",
+    "title": "Prior Incident Report - Checkout Degradation Due to Redis",
+    "source_type": "incident_report",
+    "service": "checkout-api",
+    "severity": "high",
+    "tags": ["redis", "checkout", "incident"],
+    "content": "Root cause in the previous checkout outage was Redis unavailability after a node restart. Payment and checkout requests could not access session state. Recovery required restarting Redis, validating network policies, and recycling the affected application pods."
+  },
+  {
+    "doc_id": "log-postgres-order-01",
+    "title": "Order Service Logs - Database Timeouts",
+    "source_type": "log",
+    "service": "order-service",
+    "severity": "high",
+    "tags": ["postgres", "timeout", "orders"],
+    "content": "2026-03-07T12:05:10Z ERROR order-service postgres timeout while saving order. wait exceeded 3000ms. 2026-03-07T12:05:11Z WARNING order-service hikari pool exhausted. active connections 50 of 50. 2026-03-07T12:05:11Z ERROR order-service fallback response sent to checkout-api."
+  },
+  {
+    "doc_id": "runbook-postgres-01",
+    "title": "Runbook - Postgres Connection Saturation",
+    "source_type": "runbook",
+    "service": "platform",
+    "severity": "medium",
+    "tags": ["postgres", "database", "pool"],
+    "content": "For repeated Postgres timeout or too many connections errors, inspect active sessions, identify blocking queries, and compare recent deployments that may have increased connection pressure. Reduce load, clear abandoned sessions, and tune pool sizes before scaling the database."
+  },
+  {
+    "doc_id": "log-auth-jwt-01",
+    "title": "API Gateway Logs - JWT Validation Failure",
+    "source_type": "log",
+    "service": "api-gateway",
+    "severity": "high",
+    "tags": ["jwt", "auth", "gateway"],
+    "content": "2026-03-08T07:42:00Z ERROR api-gateway token validation failed: invalid signature. 2026-03-08T07:42:01Z WARNING api-gateway cached JWKS expired after auth-service key rotation. 2026-03-08T07:42:02Z ERROR api-gateway rejecting requests for issuer mismatch."
+  },
+  {
+    "doc_id": "runbook-auth-01",
+    "title": "Runbook - JWT and JWKS Recovery",
+    "source_type": "runbook",
+    "service": "auth-service",
+    "severity": "medium",
+    "tags": ["jwt", "jwks", "token", "auth"],
+    "content": "When downstream services report invalid signature or issuer mismatch, verify the latest key rotation event in auth-service, refresh JWKS caches, and confirm issuer and audience settings. If a bad config was deployed, roll back the auth metadata release."
+  },
+  {
+    "doc_id": "log-k8s-config-01",
+    "title": "Kubernetes Events - Payment CrashLoopBackOff",
+    "source_type": "log",
+    "service": "payment-service",
+    "severity": "critical",
+    "tags": ["kubernetes", "crashloopbackoff", "secret", "payment"],
+    "content": "Warning BackOff restarting failed container payment-service in pod payment-service-5f9c. Error: missing env PAYMENT_GATEWAY_KEY from secret payment-gateway-secrets. Startup probe failed on port 8080 after deployment 2026.03.08.2."
+  },
+  {
+    "doc_id": "runbook-k8s-config-01",
+    "title": "Runbook - CrashLoopBackOff After Deployment",
+    "source_type": "runbook",
+    "service": "platform",
+    "severity": "high",
+    "tags": ["kubernetes", "deployment", "configuration"],
+    "content": "If pods enter CrashLoopBackOff immediately after deployment, compare manifests against the last healthy release, validate all referenced secrets and environment variables, and check readiness or startup probes. Restore the missing secret and redeploy."
+  },
+  {
+    "doc_id": "log-provider-outage-01",
+    "title": "Payment Provider Dependency Errors",
+    "source_type": "log",
+    "service": "payment-service",
+    "severity": "high",
+    "tags": ["503", "provider", "dependency", "payments"],
+    "content": "2026-03-08T15:22:10Z ERROR payment-service upstream provider returned 503 Service Unavailable. 2026-03-08T15:22:11Z WARNING payment-service retries exceeded for charge initiation. 2026-03-08T15:22:12Z ERROR api-gateway elevated latency due to blocked payment requests."
+  },
+  {
+    "doc_id": "runbook-provider-outage-01",
+    "title": "Runbook - Downstream Provider Outage",
+    "source_type": "runbook",
+    "service": "payment-service",
+    "severity": "high",
+    "tags": ["provider", "503", "payments", "fallback"],
+    "content": "When an external payment provider returns 503 or repeated gateway timeout responses, verify whether the failure is isolated to a single provider region, enable fallback or degraded mode if available, reduce retry pressure, and notify the provider while monitoring error-rate recovery."
+  },
+  {
+    "doc_id": "incident-report-provider-01",
+    "title": "Prior Incident Report - Payment Provider Brownout",
+    "source_type": "incident_report",
+    "service": "payment-service",
+    "severity": "high",
+    "tags": ["provider", "503", "incident", "payment-service"],
+    "content": "A prior payment incident was traced to a third-party provider brownout. The provider returned 503 responses for charge requests, causing elevated latency in payment-service and checkout degradation. Traffic was stabilized by lowering retry rates and activating fallback routing."
+  },
+  {
+    "doc_id": "architecture-note-01",
+    "title": "Architecture Note - Checkout Dependency Map",
+    "source_type": "architecture_note",
+    "service": "platform",
+    "severity": "medium",
+    "tags": ["architecture", "payment", "auth", "redis", "postgres"],
+    "content": "checkout-api depends on payment-service for payment authorization and on auth-service for session validation. payment-service reads transient cart state from Redis and writes transaction state to Postgres. api-gateway fronts all user-facing services."
+  },
+  {
+    "doc_id": "incident-report-config-01",
+    "title": "Prior Incident Report - Secret Missing in Payment Deployment",
+    "source_type": "incident_report",
+    "service": "payment-service",
+    "severity": "critical",
+    "tags": ["deployment", "secret", "payment", "kubernetes"],
+    "content": "A previous payment-service outage was caused by a Helm values change that removed PAYMENT_GATEWAY_KEY from the deployment manifest. The pods failed startup, entered CrashLoopBackOff, and all payment attempts were rejected until the secret mapping was restored."
+  }
+]

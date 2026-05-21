@@ -1,0 +1,49 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: incident-copilot-postgres
+    environment:
+      POSTGRES_USER: incident
+      POSTGRES_PASSWORD: incident
+      POSTGRES_DB: incident_copilot
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U incident -d incident_copilot"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: incident-copilot-backend
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      APP_VERSION: 0.2.0
+      DATABASE_URL: postgresql+psycopg://incident:incident@postgres:5432/incident_copilot
+      ENABLE_VECTOR_RETRIEVAL: "false"
+      LLM_PROVIDER: mock
+      CORS_ORIGINS: http://localhost:5173
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: incident-copilot-frontend
+    depends_on:
+      - backend
+    environment:
+      VITE_API_BASE_URL: http://localhost:8000
+    ports:
+      - "5173:80"
+
+volumes:
+  postgres_data:

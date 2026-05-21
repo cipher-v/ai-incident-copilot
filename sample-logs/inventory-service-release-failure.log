@@ -1,0 +1,12 @@
+2026-03-11T09:10:02Z INFO deployment rollout inventory-service revision 2026.03.11.4 starting
+2026-03-11T09:10:04Z INFO deployment-controller scaled inventory-service from 4 to 4 replicas
+2026-03-11T09:10:07Z ERROR kubelet BackOff restarting failed container inventory-service in pod inventory-service-6f74dc7c5c-x9q2j
+2026-03-11T09:10:08Z ERROR inventory-service missing env INVENTORY_DB_URL from secret inventory-service-secrets
+2026-03-11T09:10:09Z WARNING inventory-service startup probe failed on port 8080 because configuration bootstrap did not complete
+2026-03-11T09:10:10Z ERROR inventory-service init failed while reading required database configuration
+2026-03-11T09:10:12Z ERROR inventory-service process exited during init after secret lookup failure
+2026-03-11T09:10:14Z WARNING deployment-controller rollout paused because new replica set is unavailable
+2026-03-11T09:10:16Z ERROR order-sync worker could not reach inventory-service health endpoint
+2026-03-11T09:10:18Z WARNING api-gateway inventory requests returning 503 while inventory-service pods remain unavailable
+2026-03-11T09:10:21Z INFO kubernetes event recorded rollout failure for inventory-service revision 2026.03.11.4
+2026-03-11T09:10:25Z INFO runbook hint compare deployment manifests and restore the missing secret mapping

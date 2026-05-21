@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+*.pyo
+*.pyd
+.env
+backend/.env
+backend/.logs/
+backend/.tmp/
+backend/**/*.db
+backend/**/*.db-journal
+frontend/node_modules/
+frontend/dist/
+frontend/.logs/
+frontend/.npm-cache/

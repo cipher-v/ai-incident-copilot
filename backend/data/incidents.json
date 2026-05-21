@@ -1,0 +1,62 @@
+[
+  {
+    "incident_id": "INC-101",
+    "title": "Checkout requests failing after Redis connection errors",
+    "service_hint": "payment-service",
+    "query": "Checkout failures started after payment-service reported repeated Redis connection refused errors.",
+    "logs": [
+      "ERROR payment-service Failed to fetch checkout session from Redis: connection refused",
+      "WARNING payment-service request latency above threshold while retrying session lookup",
+      "ERROR checkout-api user checkout requests timing out waiting for payment-service"
+    ],
+    "expected_root_cause": "Redis cache unavailable or unreachable"
+  },
+  {
+    "incident_id": "INC-102",
+    "title": "Order creation timing out in production",
+    "service_hint": "order-service",
+    "query": "Order-service is timing out while persisting new orders and the checkout flow is degrading.",
+    "logs": [
+      "ERROR order-service postgres timeout while saving order",
+      "WARNING order-service hikari pool exhausted active connections 50 of 50",
+      "ERROR checkout-api fallback response returned after order-service failure"
+    ],
+    "expected_root_cause": "Postgres latency spike or connection pool exhaustion"
+  },
+  {
+    "incident_id": "INC-103",
+    "title": "Requests rejected after auth key rotation",
+    "service_hint": "api-gateway",
+    "query": "Clients are suddenly receiving unauthorized responses after an auth-service release.",
+    "logs": [
+      "ERROR api-gateway token validation failed invalid signature",
+      "WARNING api-gateway cached JWKS expired after auth-service key rotation",
+      "ERROR api-gateway rejecting requests for issuer mismatch"
+    ],
+    "expected_root_cause": "Authentication token validation failed after an auth service or config change"
+  },
+  {
+    "incident_id": "INC-104",
+    "title": "Payment pods crash looping after deployment",
+    "service_hint": "payment-service",
+    "query": "A fresh payment-service deployment caused the pods to enter CrashLoopBackOff and all payment requests are failing.",
+    "logs": [
+      "Warning BackOff restarting failed container payment-service in pod payment-service-5f9c",
+      "Error missing env PAYMENT_GATEWAY_KEY from secret payment-gateway-secrets",
+      "Startup probe failed on port 8080 after deployment 2026.03.08.2"
+    ],
+    "expected_root_cause": "Application deployment misconfiguration"
+  },
+  {
+    "incident_id": "INC-105",
+    "title": "Payment latency spike from upstream 503 responses",
+    "service_hint": "payment-service",
+    "query": "Checkout is slow and payment-service is reporting repeated upstream 503 errors from the payment provider.",
+    "logs": [
+      "ERROR payment-service upstream provider returned 503 Service Unavailable",
+      "WARNING payment-service retries exceeded for charge initiation",
+      "ERROR api-gateway elevated latency due to blocked payment requests"
+    ],
+    "expected_root_cause": "Downstream dependency outage or high latency"
+  }
+]

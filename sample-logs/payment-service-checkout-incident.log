@@ -1,0 +1,145 @@
+2026-03-10T10:14:01Z INFO payment-service build=2026.03.10.4 starting worker pool
+2026-03-10T10:14:02Z INFO payment-service env=prod region=central-india cache_backend=session-cache
+2026-03-10T10:14:03Z INFO payment-service warming connection pools for redis and postgres
+2026-03-10T10:14:04Z INFO checkout-api upstream payment-service healthcheck passed
+2026-03-10T10:14:05Z INFO payment-service processed checkout session lookup in 18ms
+2026-03-10T10:14:06Z INFO payment-service processed checkout session lookup in 19ms
+2026-03-10T10:14:07Z INFO payment-service processed checkout session lookup in 22ms
+2026-03-10T10:14:08Z INFO payment-service processed checkout session lookup in 21ms
+2026-03-10T10:14:09Z INFO payment-service processed checkout session lookup in 20ms
+2026-03-10T10:14:10Z INFO payment-service processed checkout session lookup in 18ms
+2026-03-10T10:14:11Z INFO payment-service processed checkout session lookup in 17ms
+2026-03-10T10:14:12Z INFO payment-service processed checkout session lookup in 19ms
+2026-03-10T10:14:13Z INFO payment-service processed checkout session lookup in 21ms
+2026-03-10T10:14:14Z INFO payment-service processed checkout session lookup in 20ms
+2026-03-10T10:14:15Z INFO payment-service checkout token enrichment completed
+2026-03-10T10:14:16Z INFO payment-service inventory reservation callback completed
+2026-03-10T10:14:17Z INFO payment-service metrics flush complete
+2026-03-10T10:14:18Z INFO payment-service session-cache heartbeat ok
+2026-03-10T10:14:19Z INFO payment-service session-cache heartbeat ok
+2026-03-10T10:14:20Z INFO payment-service session-cache heartbeat ok
+2026-03-10T10:14:21Z INFO payment-service session-cache heartbeat ok
+2026-03-10T10:14:22Z INFO payment-service session-cache heartbeat ok
+2026-03-10T10:14:23Z INFO payment-service checkout session lookup in 23ms
+2026-03-10T10:14:24Z INFO payment-service checkout session lookup in 24ms
+2026-03-10T10:14:25Z INFO payment-service checkout session lookup in 25ms
+2026-03-10T10:14:26Z INFO payment-service checkout session lookup in 24ms
+2026-03-10T10:14:27Z INFO payment-service checkout session lookup in 23ms
+2026-03-10T10:14:28Z INFO payment-service checkout session lookup in 24ms
+2026-03-10T10:14:29Z INFO payment-service checkout session lookup in 25ms
+2026-03-10T10:14:30Z INFO payment-service checkout session lookup in 24ms
+2026-03-10T10:14:31Z WARNING payment-service session-cache heartbeat latency 110ms above baseline
+2026-03-10T10:14:32Z WARNING payment-service cache client observed transient retry on session fetch
+2026-03-10T10:14:33Z WARNING payment-service checkout session lookup latency 180ms
+2026-03-10T10:14:34Z WARNING payment-service checkout session lookup latency 210ms
+2026-03-10T10:14:35Z WARNING payment-service cache backend response delayed while opening redis connection
+2026-03-10T10:14:36Z WARNING payment-service request queue depth reached 41
+2026-03-10T10:14:37Z WARNING checkout-api upstream payment-service latency 480ms p95
+2026-03-10T10:14:38Z WARNING payment-service checkout session lookup latency 620ms
+2026-03-10T10:14:39Z WARNING payment-service cache client retry attempt=1 for session id=cs_48301
+2026-03-10T10:14:40Z WARNING payment-service cache client retry attempt=2 for session id=cs_48301
+2026-03-10T10:14:41Z ERROR payment-service failed to reach session cache backend connection refused
+2026-03-10T10:14:42Z ERROR payment-service could not fetch checkout session from redis for cart=cart_91831
+2026-03-10T10:14:43Z ERROR payment-service request failed because session state was unavailable
+2026-03-10T10:14:44Z WARNING checkout-api checkout request waiting on payment-service for 1080ms
+2026-03-10T10:14:45Z ERROR payment-service failed to reach session cache backend connection refused
+2026-03-10T10:14:46Z ERROR payment-service could not fetch checkout session from redis for cart=cart_91832
+2026-03-10T10:14:47Z ERROR payment-service request failed because session state was unavailable
+2026-03-10T10:14:48Z WARNING checkout-api checkout request waiting on payment-service for 1320ms
+2026-03-10T10:14:49Z ERROR payment-service failed to reach session cache backend connection refused
+2026-03-10T10:14:50Z ERROR payment-service could not fetch checkout session from redis for cart=cart_91833
+2026-03-10T10:14:51Z ERROR payment-service request failed because session state was unavailable
+2026-03-10T10:14:52Z WARNING checkout-api checkout request waiting on payment-service for 1410ms
+2026-03-10T10:14:53Z ERROR payment-service failed to reach session cache backend connection refused
+2026-03-10T10:14:54Z ERROR payment-service could not fetch checkout session from redis for cart=cart_91834
+2026-03-10T10:14:55Z ERROR payment-service request failed because session state was unavailable
+2026-03-10T10:14:56Z WARNING checkout-api checkout request waiting on payment-service for 1650ms
+2026-03-10T10:14:57Z ERROR payment-service failed to reach session cache backend connection refused
+2026-03-10T10:14:58Z ERROR payment-service could not fetch checkout session from redis for cart=cart_91835
+2026-03-10T10:14:59Z ERROR payment-service request failed because session state was unavailable
+2026-03-10T10:15:00Z WARNING checkout-api checkout request waiting on payment-service for 1820ms
+2026-03-10T10:15:01Z WARNING payment-service queue depth reached 89 waiting for cache backend
+2026-03-10T10:15:02Z WARNING payment-service health endpoint degraded because checkout dependency stalled
+2026-03-10T10:15:03Z ERROR payment-service session read timeout after retry exhaustion
+2026-03-10T10:15:04Z ERROR checkout-api checkout request timed out before payment authorization started
+2026-03-10T10:15:05Z WARNING payment-service circuit breaker open for session cache dependency
+2026-03-10T10:15:06Z INFO payment-service attempting cache reconnect attempt=1
+2026-03-10T10:15:07Z INFO payment-service attempting cache reconnect attempt=2
+2026-03-10T10:15:08Z WARNING payment-service session-cache reconnect still failing connection refused
+2026-03-10T10:15:09Z WARNING payment-service session-cache reconnect still failing connection refused
+2026-03-10T10:15:10Z ERROR payment-service cache backend unavailable during payment initiation
+2026-03-10T10:15:11Z ERROR payment-service payment initiation aborted because session state could not be loaded
+2026-03-10T10:15:12Z WARNING checkout-api degraded checkout percentage reached 38
+2026-03-10T10:15:13Z WARNING payment-service pod memory stable cpu stable external gateway healthy
+2026-03-10T10:15:14Z INFO payment-service postgres latency normal 14ms
+2026-03-10T10:15:15Z INFO payment-service payment gateway auth latency normal 96ms
+2026-03-10T10:15:16Z INFO payment-service retry scheduler sleeping 1000ms before cache reconnect
+2026-03-10T10:15:17Z INFO payment-service retry scheduler sleeping 1000ms before cache reconnect
+2026-03-10T10:15:18Z WARNING payment-service cache reconnect still failing connection refused
+2026-03-10T10:15:19Z ERROR payment-service checkout pipeline blocked waiting for session hydrate
+2026-03-10T10:15:20Z ERROR checkout-api checkout request timed out before payment authorization started
+2026-03-10T10:15:21Z WARNING payment-service queue depth reached 101 waiting for cache backend
+2026-03-10T10:15:22Z INFO payment-service tracing session-cache peer=10.34.21.9 port=6379
+2026-03-10T10:15:23Z ERROR payment-service tcp dial redis peer=10.34.21.9:6379 failed connection refused
+2026-03-10T10:15:24Z ERROR payment-service tcp dial redis peer=10.34.21.9:6379 failed connection refused
+2026-03-10T10:15:25Z ERROR payment-service tcp dial redis peer=10.34.21.9:6379 failed connection refused
+2026-03-10T10:15:26Z WARNING payment-service retry budget depleted for session-cache dependency
+2026-03-10T10:15:27Z INFO sre-bot note no postgres saturation observed in payment window
+2026-03-10T10:15:28Z INFO sre-bot note no upstream provider outage observed in payment window
+2026-03-10T10:15:29Z WARNING checkout-api p99 latency crossed 2200ms due to upstream wait
+2026-03-10T10:15:30Z ERROR payment-service request aborted cart=cart_91836 session hydrate failed
+2026-03-10T10:15:31Z ERROR payment-service request aborted cart=cart_91837 session hydrate failed
+2026-03-10T10:15:32Z ERROR payment-service request aborted cart=cart_91838 session hydrate failed
+2026-03-10T10:15:33Z ERROR payment-service request aborted cart=cart_91839 session hydrate failed
+2026-03-10T10:15:34Z WARNING payment-service pod marked unready because cache dependency unavailable
+2026-03-10T10:15:35Z INFO orchestrator payment-service rollout halted because 3 pods not ready
+2026-03-10T10:15:36Z INFO payment-service reconnect worker started after readiness failure
+2026-03-10T10:15:37Z WARNING payment-service reconnect worker attempt=3 cache peer 10.34.21.9:6379
+2026-03-10T10:15:38Z ERROR payment-service reconnect worker attempt=3 failed connection refused
+2026-03-10T10:15:39Z WARNING payment-service reconnect worker attempt=4 cache peer 10.34.21.9:6379
+2026-03-10T10:15:40Z ERROR payment-service reconnect worker attempt=4 failed connection refused
+2026-03-10T10:15:41Z WARNING payment-service reconnect worker attempt=5 cache peer 10.34.21.9:6379
+2026-03-10T10:15:42Z ERROR payment-service reconnect worker attempt=5 failed connection refused
+2026-03-10T10:15:43Z ERROR payment-service checkout request could not be resumed because cache session hydrate failed
+2026-03-10T10:15:44Z WARNING checkout-api open carts waiting=227 timed_out=84
+2026-03-10T10:15:45Z INFO incident-handler symptom summary checkout failures tied to cache backend unavailability
+2026-03-10T10:15:46Z INFO incident-handler remediation candidate restart redis container and verify service discovery
+2026-03-10T10:15:47Z INFO incident-handler remediation candidate validate network path between payment-service and session-cache
+2026-03-10T10:15:48Z WARNING payment-service queue depth reached 119 waiting for cache backend
+2026-03-10T10:15:49Z WARNING payment-service retry loop sleeping before reconnect
+2026-03-10T10:15:50Z ERROR payment-service failed to reach session cache backend connection refused
+2026-03-10T10:15:51Z ERROR payment-service could not fetch checkout session from redis for cart=cart_91840
+2026-03-10T10:15:52Z ERROR payment-service request failed because session state was unavailable
+2026-03-10T10:15:53Z WARNING checkout-api checkout request waiting on payment-service for 1880ms
+2026-03-10T10:15:54Z ERROR payment-service failed to reach session cache backend connection refused
+2026-03-10T10:15:55Z ERROR payment-service could not fetch checkout session from redis for cart=cart_91841
+2026-03-10T10:15:56Z ERROR payment-service request failed because session state was unavailable
+2026-03-10T10:15:57Z WARNING checkout-api checkout request waiting on payment-service for 1960ms
+2026-03-10T10:15:58Z ERROR payment-service failed to reach session cache backend connection refused
+2026-03-10T10:15:59Z ERROR payment-service could not fetch checkout session from redis for cart=cart_91842
+2026-03-10T10:16:00Z ERROR payment-service request failed because session state was unavailable
+2026-03-10T10:16:01Z WARNING checkout-api checkout request waiting on payment-service for 2050ms
+2026-03-10T10:16:02Z ERROR payment-service failed to reach session cache backend connection refused
+2026-03-10T10:16:03Z ERROR payment-service could not fetch checkout session from redis for cart=cart_91843
+2026-03-10T10:16:04Z ERROR payment-service request failed because session state was unavailable
+2026-03-10T10:16:05Z WARNING checkout-api checkout request waiting on payment-service for 2140ms
+2026-03-10T10:16:06Z ERROR payment-service failed to reach session cache backend connection refused
+2026-03-10T10:16:07Z ERROR payment-service could not fetch checkout session from redis for cart=cart_91844
+2026-03-10T10:16:08Z ERROR payment-service request failed because session state was unavailable
+2026-03-10T10:16:09Z WARNING checkout-api checkout request waiting on payment-service for 2230ms
+2026-03-10T10:16:10Z WARNING payment-service session-cache reconnect still failing connection refused
+2026-03-10T10:16:11Z WARNING payment-service session-cache reconnect still failing connection refused
+2026-03-10T10:16:12Z INFO platform-observer external payment provider status green
+2026-03-10T10:16:13Z INFO platform-observer postgres write latency green
+2026-03-10T10:16:14Z WARNING payment-service failure domain isolated to cache backed checkout hydration
+2026-03-10T10:16:15Z INFO payment-service preparing operator note for redis restart validation
+2026-03-10T10:16:16Z INFO payment-service preparing operator note for network connectivity validation
+2026-03-10T10:16:17Z WARNING payment-service queue depth reached 133 waiting for cache backend
+2026-03-10T10:16:18Z ERROR payment-service request aborted cart=cart_91845 session hydrate failed
+2026-03-10T10:16:19Z ERROR payment-service request aborted cart=cart_91846 session hydrate failed
+2026-03-10T10:16:20Z ERROR payment-service request aborted cart=cart_91847 session hydrate failed
+2026-03-10T10:16:21Z ERROR payment-service request aborted cart=cart_91848 session hydrate failed
+2026-03-10T10:16:22Z ERROR payment-service request aborted cart=cart_91849 session hydrate failed
+2026-03-10T10:16:23Z WARNING checkout-api elevated 5xx rate due to payment-service timeouts
+2026-03-10T10:16:24Z INFO incident-handler probable root cause session cache backend unavailable or unreachable
+2026-03-10T10:16:25Z INFO incident-handler next step restart redis and verify network connectivity
